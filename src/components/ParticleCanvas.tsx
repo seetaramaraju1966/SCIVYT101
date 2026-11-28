@@ -207,16 +207,16 @@ export function ParticleCanvas({
       uHi: { value: -5 },
       uHiAmt: { value: 0 },
       uScroll: { value: 0 },
-      cA: { value: new THREE.Color('#3df5b4') },
-      cB: { value: new THREE.Color('#22c7e0') },
-      cC: { value: new THREE.Color('#7b5cff') },
+      cA: { value: new THREE.Color('#059669') },
+      cB: { value: new THREE.Color('#0284c7') },
+      cC: { value: new THREE.Color('#6d28d9') },
     };
 
     const mat = new THREE.ShaderMaterial({
       uniforms,
       transparent: true,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
       vertexShader: `
         uniform float uTime,uMorph,uSize,uPR,uMouseStr,uHi,uHiAmt;
         uniform vec3 uMouse,cA,cB,cC;
@@ -251,9 +251,9 @@ export function ParticleCanvas({
           gl_PointSize=uSize*aScale*(1.+hi*.9+push*.9)*uPR/(-mv.z);
           float g=clamp(pos.y*.22+.5+n*.18,0.,1.);
           vec3 col=mix(cC,cB,smoothstep(0.,.55,g)); col=mix(col,cA,smoothstep(.5,1.,g));
-          col+=hi*.55+push*.4;
+          col=mix(col,cA,hi*.6);
           vColor=col;
-          vAlpha=(.5+.4*aRand)*(1.-dim*.7);
+          vAlpha=(.55+.35*aRand)*(1.-dim*.75);
         }`,
       fragmentShader: `
         varying vec3 vColor; varying float vAlpha;
@@ -292,10 +292,10 @@ export function ParticleCanvas({
       size: 0.07,
       map: dustTexture,
       transparent: true,
-      opacity: 0.55,
-      color: 0xc9b8ff,
+      opacity: 0.28,
+      color: 0x7c3aed,
       depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
     const dust = new THREE.Points(dgeo, dustMat);
     scene.add(dust);
